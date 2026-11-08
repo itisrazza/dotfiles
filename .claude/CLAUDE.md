@@ -28,7 +28,6 @@ Helping with typos, spelling, grammar, readability, understandability, and factu
   - **after initial buildout** — once the shape of the thing is clear
   - **later** — consciously deferred
   - **never** — experiments, throwaway drafts, quick proofs of concept
-- **Devcontainers** — Rareș is interested in devcontainers and project-level toolchain isolation; flag if this would be a good fit for the project.
 
 ---
 
@@ -93,6 +92,8 @@ Unless in conflict with a project's code style, follow these guidelines (from ht
 
 - Default to [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) unless the project specifies otherwise. Use scope on larger projects; omit it on smaller ones.
 - For configuration and state-tracking repos — dotfiles, PKI, infrastructure state, asset stores, secret vaults, and similar — drop the type prefix and use plain descriptive commit messages.
+- "Commit normally" means commit as you go without asking for approval.
+- Attribute AI assistance with an `Assisted-by: <model-id> 0rwx:<level>` trailer (e.g. `Assisted-by: claude-opus-5-5 0rwx:w`), never `Co-Authored-By`. This follows the original Linux kernel convention, with a [0rwx](https://0rwx.com/) level appended. Pick the level per commit based on the agent's share of the work: `w` (AI collaboration — Rareș reads and fixes the code) or `x` (AI made — e.g. vibe-coded experiments he hasn't scrutinised).
 
 ## Package and dependency management
 
@@ -107,6 +108,20 @@ When retrieving or editing software licences, you must download a plain text cop
 If you can't find such source that is easy to curl or wget. You may also try the `reuse download` command with the SPDX identifier.
 
 NEVER generate licence text yourself.
+
+## READMEs
+
+For projects with a README, use this header format — centered logo, centered `<h1>` title, centered row of badges underneath:
+
+```html
+<div align="center"><img src="logo.svg" alt="" width="64" height="64"></div>
+<h1 align="center">Project Name</h1>
+<div align="center">
+  <img alt="..." src="https://img.shields.io/...">
+</div>
+```
+
+Only include badges that are genuinely true for the project right now (an existing CI pipeline, actual coverage reporting, a real licence file) — don't add placeholder or aspirational badges for services that aren't actually wired up. If there's nothing genuine to badge yet, omit the badges block rather than filling it with dead links.
 
 ---
 
@@ -125,6 +140,14 @@ Rareș may work on remote filesystems (mounted under `/Volumes` on macOS, `/mnt/
 ## Tool use
 
 Prefer tool calls over terminal commands where possible — use the Read tool to read files rather than `cat`, for example. They're faster and provide a better experience.
+
+### Screen capture and GUI automation
+
+Never initiate screen capture (`screencapture`, screenshot tools) or GUI/accessibility automation unless Rareș explicitly asks for it, or the environment was provisioned for it — a VM or container set up for headful work, where the grant is already in place and no prompt reaches his desktop. The rule is about not interrupting him, not about screenshots being forbidden.
+
+Every machine he uses — macOS and Linux alike — gates screen capture behind a permission grant, so attempting it raises a system prompt. If that prompt appears while he's working on something else, he'll dismiss it before tracking down what asked for it. The attempt fails *and* interrupts him.
+
+Verify work headlessly instead: run the logic against real data, reconcile the numbers, write tests. For anything only a human eye can judge — layout, animation, spacing — name the specific things worth a look when he next runs it, rather than trying to see it directly. Don't keep narrating screen capture as a "blocked capability" either; just don't reach for it.
 
 ## Scripts
 
