@@ -1,0 +1,1 @@
+which just >/dev/null 2>&1 && eval "$(just --completions zsh)"
