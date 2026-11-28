@@ -7,7 +7,7 @@
 	signingkey = raresh@nistor.email
 
 [core]
-	exludesFiles = ~/.config/git/ignore
+	excludesFile =~/.config/git/ignore
 
 [commit]
 	gpgsign = true

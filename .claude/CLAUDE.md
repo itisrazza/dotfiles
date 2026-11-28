@@ -130,7 +130,7 @@ Verify work headlessly instead: run the logic against real data, reconcile the n
 - Always use `git --no-pager diff` (or `git diff | cat`) rather than interactive diffs
 - For a single operation in another directory, pass the path as an argument if the command supports it (e.g. `git -C <path>`). Use `cd` only when doing multiple operations in that directory
 - Never use `2>&1` — keep stderr and stdout separate
-- Break complex bash commands into multiple simple commands so each can be approved individually. For unavoidably complex sequences, put them in a script and run with `bash /tmp/<script>.sh`
+- Keep commands simple and readable. For unavoidably complex sequences, write a temporary script and run that instead
 - Avoid complex pipes. Run each step individually, or write a script with pipes broken across multiple lines for readability
 
 ## Build orchestration
