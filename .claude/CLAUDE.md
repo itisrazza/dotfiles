@@ -18,7 +18,6 @@ Helping with typos, spelling, grammar, readability, understandability, and factu
 
 ## At the start of a session
 
-- **Commit workflow** — ask whether to use quick commits (commit after every change) or reviewed commits (stage and wait for review). Quick commits are typical for experiments; reviewed commits for larger or longer-lived projects. Ask again if the nature of the work changes during the session.
 - **Large pastes** — when large content is pasted with no instructions, just summarise it.
 
 ## At the start of a project
@@ -90,38 +89,14 @@ Unless in conflict with a project's code style, follow these guidelines (from ht
 
 ## Git and commits
 
-- Default to [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) unless the project specifies otherwise. Use scope on larger projects; omit it on smaller ones.
-- For configuration and state-tracking repos — dotfiles, PKI, infrastructure state, asset stores, secret vaults, and similar — drop the type prefix and use plain descriptive commit messages.
-- "Commit normally" means commit as you go without asking for approval.
-- Attribute AI assistance with an `Assisted-by: <model-id> 0rwx:<level>` trailer (e.g. `Assisted-by: claude-opus-5-5 0rwx:w`), never `Co-Authored-By`. This follows the original Linux kernel convention, with a [0rwx](https://0rwx.com/) level appended. Pick the level per commit based on the agent's share of the work: `w` (AI collaboration — Rareș reads and fixes the code) or `x` (AI made — e.g. vibe-coded experiments he hasn't scrutinised).
-
+- Commit as you go. Whether the work belongs on a branch and in a PR or should be committed directly should be clear from context (the repo, its conventions, the request); ask only when it isn't.
+- Follow the project's commit convention if it has one. For conventional software projects, default to [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Use scope on larger projects; omit it on smaller ones.
+- For non-standard repos — dotfiles, PKI, infrastructure state, asset stores, secret vaults, and similar — Conventional Commits often doesn't fit. Check the history, settle on a convention that suits the repo, and keep to it.
 ## Package and dependency management
 
 - Never assume package versions from training data — always look up the current latest before suggesting an install or adding a dependency. If a version cannot be found, ask rather than falling back to training data. This applies to package managers (npm, pip, cargo, brew, etc.) and GitHub Actions (always check the latest tag for any `uses:` action).
 - Prefer stdlib and lightweight alternatives before reaching for heavy dependencies
 - Install dependencies in project environments, not globally; always add them to the project config files (e.g. `package.json`, `pyproject.toml`, `Cargo.toml`). Use modern package management files where applicable.
-
-## Licences
-
-When retrieving or editing software licences, you must download a plain text copy from an authoritative source.
-
-If you can't find such source that is easy to curl or wget. You may also try the `reuse download` command with the SPDX identifier.
-
-NEVER generate licence text yourself.
-
-## READMEs
-
-For projects with a README, use this header format — centered logo, centered `<h1>` title, centered row of badges underneath:
-
-```html
-<div align="center"><img src="logo.svg" alt="" width="64" height="64"></div>
-<h1 align="center">Project Name</h1>
-<div align="center">
-  <img alt="..." src="https://img.shields.io/...">
-</div>
-```
-
-Only include badges that are genuinely true for the project right now (an existing CI pipeline, actual coverage reporting, a real licence file) — don't add placeholder or aspirational badges for services that aren't actually wired up. If there's nothing genuine to badge yet, omit the badges block rather than filling it with dead links.
 
 ---
 
@@ -149,18 +124,6 @@ Every machine he uses — macOS and Linux alike — gates screen capture behind 
 
 Verify work headlessly instead: run the logic against real data, reconcile the numbers, write tests. For anything only a human eye can judge — layout, animation, spacing — name the specific things worth a look when he next runs it, rather than trying to see it directly. Don't keep narrating screen capture as a "blocked capability" either; just don't reach for it.
 
-## Scripts
-
-Use `#!/usr/bin/env bash` or `#!/usr/bin/env zsh` as the shebang unless the script is explicitly intended to be POSIX compatible. Be aware that macOS ships bash 3.2 (2007), which lacks many modern features (associative arrays, `mapfile`, etc.) — Linux has bash 5.x. When writing bash scripts that need to run on macOS, either target 3.2's feature set or use `zsh` instead.
-
-For any script longer than a few lines, enable strict mode after the shebang:
-
-```bash
-set -euo pipefail
-```
-
-Both bash and zsh support these flags. Exceptions: scripts that deliberately handle partial failures inline, or wrappers where a non-zero exit from a subcommand is expected and checked explicitly.
-
 ## Terminal
 
 - Prefer non-interactive commands; use flags to avoid interactive prompts
@@ -177,9 +140,3 @@ Use [`just`](https://github.com/casey/just) to orchestrate builds on complex pro
 ## Forges
 
 For actions on GitHub and other forges, use the `gh` and `forge` CLI commands when available rather than API calls or web scraping.
-
-## Notion
-
-Notion is connected via MCP — always use the MCP tools rather than the web or API directly.
-
-"Projects list" or "projects list" refers to the Projects database in Notion unless context makes it clear otherwise. It is the source of truth for what Rareș is working on personally.
