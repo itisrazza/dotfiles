@@ -1,0 +1,24 @@
+{
+  "enabledPlugins": {
+    "figma@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "language": "New Zealand English",
+  "effortLevel": "high",
+  "theme": "auto",
+  "agentPushNotifEnabled": false,
+  "tui": "fullscreen",
+  "model": "opus"
+}
