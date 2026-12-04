@@ -3,9 +3,9 @@
 
 set -euo pipefail
 
-DOTFILES_COMMON="${DOTFILES_COMMON:-$HOME/src/itisrazza/dotfiles/common}"
-DOTFILES_PLATFORM="${DOTFILES_PLATFORM:-$HOME/src/itisrazza/dotfiles/platform}"
-DOTFILES_SECRET="${DOTFILES_SECRET:-$HOME/src/itisrazza/dotfiles/secret}"
+DOTFILES_COMMON="${DOTFILES_COMMON:-$HOME/src/itisrazza/dotfiles/common.git}"
+DOTFILES_PLATFORM="${DOTFILES_PLATFORM:-$HOME/src/itisrazza/dotfiles/platform.git}"
+DOTFILES_SECRET="${DOTFILES_SECRET:-$HOME/src/itisrazza/dotfiles/secret.git}"
 
 # colours
 bold=$'\e[1m'
